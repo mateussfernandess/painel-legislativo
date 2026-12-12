@@ -1,0 +1,40 @@
+{
+ "dados": {
+  "id": 2483164,
+  "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2483164",
+  "siglaTipo": "PEC",
+  "codTipo": 136,
+  "numero": 2,
+  "ano": 2025,
+  "ementa": "Dá nova redação ao Capítulo II, do Título IV, da Constituição Federal, que dispõe sobre o Poder Executivo e dá outras providências.",
+  "dataApresentacao": "2025-02-06T15:42",
+  "uriOrgaoNumerador": null,
+  "statusProposicao": {
+   "dataHora": "2025-02-06T00:00",
+   "sequencia": 4,
+   "siglaOrgao": "MESA",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/4",
+   "uriUltimoRelator": null,
+   "regime": ".",
+   "descricaoTramitacao": "Relatório de Conferência de Assinaturas",
+   "codTipoTramitacao": "1042",
+   "descricaoSituacao": "Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)",
+   "codSituacao": 1201,
+   "despacho": "Relatório de Conferência de Assinaturas Eletrônicas.",
+   "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2852782",
+   "ambito": "Regimental",
+   "apreciacao": "Indefinida"
+  },
+  "uriAutores": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2483164/autores",
+  "descricaoTipo": "Proposta de Emenda à Constituição",
+  "ementaDetalhada": "",
+  "keywords": "Constituição Federal (1988), criação, sistema de governo, semipresidencialismo, Presidente da República, nomeação, Primeiro-Ministro, Conselho de Ministros, execução, programa de governo. _Sistema eleitoral misto, voto distrital misto, Deputado Federal. _Extinção, cargo administrativo, Vice-Presidente da República. _Voto de confiança, aumento, representatividade, Congresso Nacional.",
+  "uriPropPrincipal": null,
+  "uriPropAnterior": null,
+  "uriPropPosterior": null,
+  "urlInteiroTeor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2852350",
+  "urnFinal": null,
+  "texto": null,
+  "justificativa": null
+ }
+}

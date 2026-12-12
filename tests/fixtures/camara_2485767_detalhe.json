@@ -1,0 +1,40 @@
+{
+ "dados": {
+  "id": 2485767,
+  "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2485767",
+  "siglaTipo": "PEC",
+  "codTipo": 136,
+  "numero": 9,
+  "ano": 2025,
+  "ementa": "Acrescenta o § 16 ao art. 198 da Constituição Federal, para dispor sobre as diretrizes para os Planos de Carreira e os pisos salariais nacionais dos profissionais de saúde do Sistema Único de Saúde.",
+  "dataApresentacao": "2025-02-27T12:15",
+  "uriOrgaoNumerador": "https://dadosabertos.camara.leg.br/api/v2/orgaos/2003",
+  "statusProposicao": {
+   "dataHora": "2026-06-10T13:27",
+   "sequencia": 31,
+   "siglaOrgao": "CCJC",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/2003",
+   "uriUltimoRelator": "https://dadosabertos.camara.leg.br/api/v2/deputados/220594",
+   "regime": "Especial (Art. 202 c/c 191, I, RICD)",
+   "descricaoTramitacao": "Designação de Relator(a)",
+   "codTipoTramitacao": "320",
+   "descricaoSituacao": "Aguardando Parecer",
+   "codSituacao": 915,
+   "despacho": "Designado Relator, Dep. Coronel Assis (PL-MT).",
+   "url": null,
+   "ambito": "Regimental",
+   "apreciacao": "Proposição Sujeita à Apreciação do Plenário"
+  },
+  "uriAutores": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2485767/autores",
+  "descricaoTipo": "Proposta de Emenda à Constituição",
+  "ementaDetalhada": "",
+  "keywords": "Constituição Federal (1988), plano de cargos, carreiras e salários, piso salarial, recursos humanos, profissional de saúde, Sistema Único de Saúde (SUS), diretrizes. _União, competência, assistência financeira, Estado (ente federado), Distrito Federal (Brasil), Município.",
+  "uriPropPrincipal": null,
+  "uriPropAnterior": null,
+  "uriPropPosterior": null,
+  "urlInteiroTeor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2862005",
+  "urnFinal": null,
+  "texto": null,
+  "justificativa": null
+ }
+}

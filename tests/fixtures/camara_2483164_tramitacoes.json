@@ -1,0 +1,36 @@
+{
+ "dados": [
+  {
+   "dataHora": "2025-02-06T15:42",
+   "sequencia": 1,
+   "siglaOrgao": "MESA",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/4",
+   "uriUltimoRelator": null,
+   "regime": ".",
+   "descricaoTramitacao": "Apresentação de Proposição",
+   "codTipoTramitacao": "100",
+   "descricaoSituacao": "Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)",
+   "codSituacao": 1201,
+   "despacho": "Apresentação da PEC n. 2/2025 (Proposta de Emenda à Constituição), pelo Deputado Luiz Carlos Hauly (PODE/PR) e outros, que \"Dá nova redação ao Capítulo II, do Título IV, da Constituição Federal, que d",
+   "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2852350",
+   "ambito": "Regimental",
+   "apreciacao": "Indefinida"
+  },
+  {
+   "dataHora": "2025-02-06T00:00",
+   "sequencia": 4,
+   "siglaOrgao": "MESA",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/4",
+   "uriUltimoRelator": null,
+   "regime": ".",
+   "descricaoTramitacao": "Relatório de Conferência de Assinaturas",
+   "codTipoTramitacao": "1042",
+   "descricaoSituacao": "Aguardando Despacho do Presidente da Câmara dos Deputados (Chancela)",
+   "codSituacao": 1201,
+   "despacho": "Relatório de Conferência de Assinaturas Eletrônicas.",
+   "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2852353",
+   "ambito": "Regimental",
+   "apreciacao": "Indefinida"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+# Ambiente
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dados coletados (cache, pacote bruto, DuckDB, Parquet) - não versionar
+data/
+saida/
+*.duckdb
+*.parquet

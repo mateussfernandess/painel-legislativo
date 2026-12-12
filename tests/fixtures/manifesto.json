@@ -1,0 +1,17 @@
+{
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes?ano=2025&itens=100&ordem=ASC&ordenarPor=id&siglaTipo=PEC": "camara_lista.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2485341": "camara_2485341_detalhe.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2485341/tramitacoes": "camara_2485341_tramitacoes.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2485341/votacoes": "camara_2485341_votacoes.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2500080": "camara_2500080_detalhe.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2500080/tramitacoes": "camara_2500080_tramitacoes.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2500080/votacoes": "camara_2500080_votacoes.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2483164": "camara_2483164_detalhe.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2483164/tramitacoes": "camara_2483164_tramitacoes.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2483164/votacoes": "camara_2483164_votacoes.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2485767": "camara_2485767_detalhe.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2485767/tramitacoes": "camara_2485767_tramitacoes.json",
+ "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2485767/votacoes": "camara_2485767_votacoes.json",
+ "https://legis.senado.leg.br/dadosabertos/processo?ano=2025&sigla=PEC": "senado_processos.json",
+ "https://legis.senado.leg.br/dadosabertos/votacao?ano=2025&sigla=PEC": "senado_votacoes.json"
+}

@@ -1,0 +1,56 @@
+{
+ "dados": [
+  {
+   "id": "2485341-27",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2485341-27",
+   "data": "2026-05-27",
+   "dataHoraRegistro": "2026-05-27T23:18:21",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": null,
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Aprovado o requerimento nº 3230/2026,do Sr. Paulo Pimenta que requer dispensa de interstício entre o primeiro e o segundo turnos de deliberação da Proposta de Emenda à Constituição nº 221, de 2019.",
+   "aprovacao": 1
+  },
+  {
+   "id": "2485341-26",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2485341-26",
+   "data": "2026-05-27",
+   "dataHoraRegistro": "2026-05-27T18:56:25",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": null,
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Aprovado o requerimento nº 3223/2026,do Sr. Paulo Pimenta que requer dispensa de interstício para a inclusão da Proposta de Emenda à Constituição nº 221, de 2019, na Ordem do Dia de sessão plenária.",
+   "aprovacao": 1
+  },
+  {
+   "id": "2485341-25",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2485341-25",
+   "data": "2026-05-27",
+   "dataHoraRegistro": "2026-05-27T18:55:28",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": null,
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Rejeitado o requerimento nº 3223/2026,do Sr. Paulo Pimenta que requer dispensa de interstício para a inclusão da Proposta de Emenda à Constituição nº 221, de 2019, na Ordem do Dia de sessão plenária.",
+   "aprovacao": 0
+  },
+  {
+   "id": "2557806-2",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2557806-2",
+   "data": "2025-09-17",
+   "dataHoraRegistro": "2025-09-17T10:28:46",
+   "siglaOrgao": "CTRAB",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/2015",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/79026",
+   "proposicaoObjeto": "REQ 93/2025 CTRAB",
+   "uriProposicaoObjeto": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2557806",
+   "descricao": "Aprovado o Requerimento.",
+   "aprovacao": 1
+  }
+ ]
+}

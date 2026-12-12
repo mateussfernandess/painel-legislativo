@@ -1,0 +1,40 @@
+{
+ "dados": {
+  "id": 2500080,
+  "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2500080",
+  "siglaTipo": "PEC",
+  "codTipo": 136,
+  "numero": 18,
+  "ano": 2025,
+  "ementa": "Altera os art. 21, art. 22, art. 23, art. 24 e art. 144 da Constituição, para dispor sobre competências da União, dos Estados, do Distrito Federal e dos Municípios relativas à segurança pública.",
+  "dataApresentacao": "2025-04-24T08:51",
+  "uriOrgaoNumerador": "https://dadosabertos.camara.leg.br/api/v2/orgaos/2003",
+  "statusProposicao": {
+   "dataHora": "2026-12-03T00:00",
+   "sequencia": 355,
+   "siglaOrgao": "MESA",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/4",
+   "uriUltimoRelator": "https://dadosabertos.camara.leg.br/api/v2/deputados/74428",
+   "regime": "Especial (Art. 202 c/c 191, I, RICD)",
+   "descricaoTramitacao": "Transformação em Norma Jurídica",
+   "codTipoTramitacao": "251",
+   "descricaoSituacao": "Transformado em Norma Jurídica",
+   "codSituacao": 1140,
+   "despacho": "Transformado na Emenda Constitucional 142/2026. DOU 03/12/2026 PÁG 01 COL 01.",
+   "url": null,
+   "ambito": "Regimental",
+   "apreciacao": "Proposição Sujeita à Apreciação do Plenário"
+  },
+  "uriAutores": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2500080/autores",
+  "descricaoTipo": "Proposta de Emenda à Constituição",
+  "ementaDetalhada": "",
+  "keywords": "Alteração, Constituição Federal (1988), reformulação, atuação, Órgão de segurança pública. _Competência da União, Política Nacional de Segurança Pública e Defesa Social (PNSPDS), Sistema Único de Segurança Pública (Susp). _Competência privativa, União, Polícia Viária Federal, Polícia penal federal, norma geral, segurança pública, defesa social, sistema carcerário. _Competência federativa, competência comum, manutenção, segurança pública, defesa social. _Competência concorrente, poder de legislar, segurança pública, defesa social. _Inclusão, Órgão de segurança pública, polícia viária federal, guarda municipal. _Polícia Federal (PF), competência, apuração, infração penal, Meio ambiente, Organização criminosa, Milícia privada. _Polícia Viária Federal, competência, patrulhamento, rodovia federal, ferrovia federal, hidrovia.",
+  "uriPropPrincipal": null,
+  "uriPropAnterior": null,
+  "uriPropPosterior": null,
+  "urlInteiroTeor": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2891161",
+  "urnFinal": null,
+  "texto": null,
+  "justificativa": null
+ }
+}

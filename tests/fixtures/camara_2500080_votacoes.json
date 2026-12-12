@@ -1,0 +1,69 @@
+{
+ "dados": [
+  {
+   "id": "2500080-332",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2500080-332",
+   "data": "2026-03-04",
+   "dataHoraRegistro": "2026-03-04T21:48:06",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/81196",
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Aprovada a Redação Final assinada pelo relator, Dep. Mendonça Filho (UNIÃO/PE).",
+   "aprovacao": 1
+  },
+  {
+   "id": "2500080-330",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2500080-330",
+   "data": "2026-03-04",
+   "dataHoraRegistro": "2026-03-04T21:47:42",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/81196",
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Aprovada, em segundo turno, a Proposta de Emenda à Constituição nº 18, de 2025. Sim: 461; Não: 14; Total: 475.",
+   "aprovacao": 1
+  },
+  {
+   "id": "2500080-327",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2500080-327",
+   "data": "2026-03-04",
+   "dataHoraRegistro": "2026-03-04T21:20:24",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/81196",
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Aprovado o Requerimento nº 1.288/2026, dos Senhores Líderes, que solicita a quebra de interstício de 5 sessões previsto no § 6º do art. 202 do RICD, para apreciação do segundo turno da PEC 18, de 2025.",
+   "aprovacao": 1
+  },
+  {
+   "id": "2607035-6",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2607035-6",
+   "data": "2026-03-04",
+   "dataHoraRegistro": "2026-03-04T21:18:39",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/81196",
+   "proposicaoObjeto": "REQ 1288/2026",
+   "uriProposicaoObjeto": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2607035",
+   "descricao": "Aprovado o Requerimento nº 1288/2026, dos Senhores Líderes, que solicita a quebra de interstício de 5 sessões previsto no § 6º do art. 202 do RICD, para apreciação do segundo turno da PEC 18, de 2025.",
+   "aprovacao": 1
+  },
+  {
+   "id": "2500080-320",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2500080-320",
+   "data": "2026-03-04",
+   "dataHoraRegistro": "2026-03-04T21:08:56",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/81196",
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Aprovado, em primeiro turno, o Substitutivo à Proposta de Emenda à Constituição nº 18, de 2025, adotado pelo relator da Comissão Especial. Sim: 487; Não: 15; Abstenção: 1; Total: 503.",
+   "aprovacao": 1
+  }
+ ]
+}

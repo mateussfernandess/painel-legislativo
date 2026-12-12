@@ -1,0 +1,45 @@
+{
+ "dados": [
+  {
+   "id": 2485341,
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2485341",
+   "siglaTipo": "PEC",
+   "codTipo": 136,
+   "numero": 8,
+   "ano": 2025,
+   "ementa": "Dá nova redação ao inciso XIII, do artigo 7° da Constituição Federal para dispor sobre a redução da jornada de trabalho para quatro dias por semana no Brasil.",
+   "dataApresentacao": "2025-02-25T15:47"
+  },
+  {
+   "id": 2500080,
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2500080",
+   "siglaTipo": "PEC",
+   "codTipo": 136,
+   "numero": 18,
+   "ano": 2025,
+   "ementa": "Altera os art. 21, art. 22, art. 23, art. 24 e art. 144 da Constituição, para dispor sobre competências da União, dos Estados, do Distrito Federal e dos Municípios relativas à segurança pública.",
+   "dataApresentacao": "2025-04-24T08:51"
+  },
+  {
+   "id": 2483164,
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2483164",
+   "siglaTipo": "PEC",
+   "codTipo": 136,
+   "numero": 2,
+   "ano": 2025,
+   "ementa": "Dá nova redação ao Capítulo II, do Título IV, da Constituição Federal, que dispõe sobre o Poder Executivo e dá outras providências.",
+   "dataApresentacao": "2025-02-06T15:42"
+  },
+  {
+   "id": 2485767,
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2485767",
+   "siglaTipo": "PEC",
+   "codTipo": 136,
+   "numero": 9,
+   "ano": 2025,
+   "ementa": "Acrescenta o § 16 ao art. 198 da Constituição Federal, para dispor sobre as diretrizes para os Planos de Carreira e os pisos salariais nacionais dos profissionais de saúde do Sistema Único de Saúde.",
+   "dataApresentacao": "2025-02-27T12:15"
+  }
+ ],
+ "links": []
+}
