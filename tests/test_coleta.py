@@ -27,6 +27,25 @@ def test_paginacao_segue_link_next():
     assert cliente.urls[-1].endswith("pagina=2")
 
 
+def test_lista_camara_filtra_por_ano_e_para_sem_link_next():
+    class UmaPagina:
+        def __init__(self):
+            self.chamadas = []
+
+        def get_json(self, url, params=None):
+            self.chamadas.append((url, params))
+            return {"dados": [{"id": i} for i in range(23)],
+                    "links": [{"rel": "self", "href": url}, {"rel": "last", "href": url}]}
+
+    cliente = UmaPagina()
+    assert len(listar_pecs_camara(cliente, 2023)) == 23
+    assert len(cliente.chamadas) == 1
+    url, params = cliente.chamadas[0]
+    assert url == f"{CAMARA}/proposicoes"
+    assert params["siglaTipo"] == "PEC" and params["ano"] == 2023
+    assert params["itens"] == 100  # máximo permitido pela API por página
+
+
 def test_falha_em_uma_casa_nao_derruba_a_outra():
     cliente = ClienteFixtures(FIXTURES)
     original = cliente.get_json

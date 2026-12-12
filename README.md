@@ -138,6 +138,20 @@ placar), métricas com valores conferidos à mão, ida e volta DuckDB/Parquet e 
 - PECs que tramitam nas duas Casas aparecem uma vez em cada (não há vínculo entre os identificadores).
 - O placar das votações do Senado nem sempre vem preenchido na API (`totalVotosSim` nulo).
 - O filtro por ano usa o ano de apresentação da PEC.
+- **Contagem de PECs da Câmara por ano.** Para 2023 a API devolve só 23 PECs, numa única página
+  (números 2, 3, 5, 6, 7, 9, 23, 25, 26, 27, 34, 38, 44, 45, 47, 48, 50, 57, 62, 63, 64, 66 e 72).
+  Verificado em 12/12/2026 direto na API (`GET /proposicoes?siglaTipo=PEC&ano=2023&itens=100`):
+  - não é paginação: a resposta não traz link `next`, e `listar_pecs_camara` já segue `next` quando existe
+    (com o tamanho padrão de 15 itens a API devolve 2 páginas, 15 + 8, com as mesmas 23 PECs);
+  - não é o corte padrão de "tramitação nos últimos 30 dias": com `ano=2023` e `dataInicio`/`dataFim`
+    em fevereiro de 2023 o resultado é o mesmo conjunto de 23;
+  - os números que faltam não aparecem nem consultados um a um (`numero=1`, `4`, `8`, `10`, `40` com
+    `ano=2023` retornam lista vazia).
+
+  Ou seja, o painel reflete o que a API publica. A lacuna nos números parece estar na própria base
+  (ou em PECs registradas com outro ano), não na coleta. Ainda falta conferir contra o arquivo em lote
+  `arquivos/proposicoes/json/proposicoes-2023.json` (mais de 10 MB). Consultas com
+  `dataApresentacaoInicio`/`dataApresentacaoFim` cobrindo o ano inteiro retornaram `400`.
 
 ## 🔭 Próximos passos
 
