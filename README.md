@@ -80,14 +80,17 @@ Comandos individuais:
 
 | Comando | O que faz |
 |---|---|
-| `coletar [--anos ...] [--intervalo 0.25] [--sem-cache] [--sem-votacoes]` | Baixa os dados para `data/bruto.json` (respostas ficam em cache em `data/cache/`). |
+| `coletar [--anos ...] [--intervalo 0.25] [--sem-cache] [--validade-cache HORAS] [--sem-votacoes]` | Baixa os dados para `data/bruto.json` (respostas ficam em cache em `data/cache/`). |
 | `processar [--bruto data/bruto.json]` | Normaliza e grava `data/painel.duckdb` e `data/parquet/*.parquet`. |
 | `painel [--data-ref AAAA-MM-DD] [--saida saida/painel.html]` | Calcula métricas e gera o HTML. |
 | `tudo` | `coletar` + `processar` + `painel`. |
 | `demo` | `processar` + `painel` a partir de `tests/fixtures`, sem rede. |
 
 A primeira coleta de 4 anos faz cerca de 230 requisições (alguns minutos, respeitando o intervalo);
-as seguintes usam o cache. Para atualizar, apague `data/cache/` ou use `--sem-cache`.
+as seguintes usam o cache. Por padrão o cache não expira, e a lista do ano corrente ficaria congelada
+na data da primeira coleta. Para atualizar só o que envelheceu, use `--validade-cache 24`: respostas com
+mais de 24 horas são buscadas de novo, e se a API estiver fora do ar a cópia antiga é usada com um aviso.
+Para refazer tudo, apague `data/cache/` ou use `--sem-cache`.
 
 Consultas ad hoc no banco gerado:
 
@@ -126,7 +129,7 @@ painel-legislativo/
 pytest
 ```
 
-Cobrem: montagem de URL e cache do cliente HTTP (com sessão falsa), configuração de *retries*,
+Cobrem: montagem de URL, cache e validade do cache do cliente HTTP (com sessão falsa), configuração de *retries*,
 paginação da Câmara, tolerância a falha de uma das Casas, normalização (datas, situação, tramitando,
 placar), métricas com valores conferidos à mão, ida e volta DuckDB/Parquet e geração do HTML.
 
