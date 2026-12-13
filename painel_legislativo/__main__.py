@@ -25,8 +25,24 @@ def _anos_padrao() -> list[int]:
     return list(range(hoje - 3, hoje + 1))
 
 
+def _horas_nao_negativas(texto: str) -> float:
+    try:
+        horas = float(texto)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"número de horas inválido: {texto!r}") from None
+    if horas < 0:
+        raise argparse.ArgumentTypeError("a validade do cache não pode ser negativa")
+    return horas
+
+
 def cmd_coletar(args) -> None:
-    cliente = ClienteHTTP(pasta_cache=DATA / "cache", intervalo_min=args.intervalo, usar_cache=not args.sem_cache)
+    validade = args.validade_cache * 3600 if args.validade_cache is not None else None
+    cliente = ClienteHTTP(
+        pasta_cache=DATA / "cache",
+        intervalo_min=args.intervalo,
+        usar_cache=not args.sem_cache,
+        validade_cache=validade,
+    )
     pacote = coleta.coletar_tudo(cliente, args.anos, com_votacoes=not args.sem_votacoes)
     BRUTO.parent.mkdir(parents=True, exist_ok=True)
     BRUTO.write_text(json.dumps(pacote, ensure_ascii=False), encoding="utf-8")
@@ -85,6 +101,13 @@ def main(argv: list[str] | None = None) -> None:
         p.add_argument("--anos", type=int, nargs="+", default=_anos_padrao(), help="anos de apresentação das PECs")
         p.add_argument("--intervalo", type=float, default=0.25, help="segundos mínimos entre requisições")
         p.add_argument("--sem-cache", action="store_true", help="ignora o cache local em data/cache")
+        p.add_argument(
+            "--validade-cache",
+            type=_horas_nao_negativas,
+            default=None,
+            metavar="HORAS",
+            help="busca de novo respostas em cache mais antigas que HORAS (padrão: cache não expira)",
+        )
         p.add_argument("--sem-votacoes", action="store_true", help="não coleta votações")
 
     def opcoes_painel(p):

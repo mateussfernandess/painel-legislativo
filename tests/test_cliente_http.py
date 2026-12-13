@@ -1,4 +1,6 @@
+import argparse
 import json
+import os
 
 import pytest
 import requests
@@ -46,6 +48,64 @@ def test_erro_http_propaga_e_nao_grava_cache(tmp_path):
     with pytest.raises(requests.HTTPError):
         cliente.get_json("https://x/inexistente")
     assert not list(tmp_path.glob("*.json"))
+
+
+def _envelhecer(pasta, segundos):
+    for arquivo in pasta.glob("*.json"):
+        st = arquivo.stat()
+        os.utime(arquivo, (st.st_atime - segundos, st.st_mtime - segundos))
+
+
+def test_cache_sem_validade_nunca_expira(tmp_path):
+    sessao = SessaoFalsa([RespostaFalsa({"dados": ["v1"]})])
+    cliente = ClienteHTTP(pasta_cache=tmp_path, intervalo_min=0, sessao=sessao)
+    cliente.get_json("https://x/api")
+    _envelhecer(tmp_path, 365 * 24 * 3600)
+    assert cliente.get_json("https://x/api") == {"dados": ["v1"]}
+    assert cliente.requisicoes_rede == 1
+
+
+def test_cache_dentro_da_validade_nao_vai_a_rede(tmp_path):
+    sessao = SessaoFalsa([RespostaFalsa({"dados": ["v1"]})])
+    cliente = ClienteHTTP(pasta_cache=tmp_path, intervalo_min=0, sessao=sessao, validade_cache=3600)
+    cliente.get_json("https://x/api")
+    _envelhecer(tmp_path, 60)
+    assert cliente.get_json("https://x/api") == {"dados": ["v1"]}
+    assert cliente.requisicoes_rede == 1
+
+
+def test_cache_expirado_busca_de_novo_e_regrava(tmp_path):
+    sessao = SessaoFalsa([RespostaFalsa({"dados": ["v1"]}), RespostaFalsa({"dados": ["v1", "v2"]})])
+    cliente = ClienteHTTP(pasta_cache=tmp_path, intervalo_min=0, sessao=sessao, validade_cache=3600)
+    cliente.get_json("https://x/api")
+    _envelhecer(tmp_path, 2 * 3600)
+    assert cliente.get_json("https://x/api") == {"dados": ["v1", "v2"]}
+    # a cópia nova vale de novo: terceira chamada não vai à rede
+    assert cliente.get_json("https://x/api") == {"dados": ["v1", "v2"]}
+    assert cliente.requisicoes_rede == 2
+
+
+def test_cache_expirado_com_falha_de_rede_usa_copia_antiga(tmp_path, caplog):
+    sessao = SessaoFalsa([RespostaFalsa({"dados": ["v1"]}), RespostaFalsa({}, status=503)])
+    cliente = ClienteHTTP(pasta_cache=tmp_path, intervalo_min=0, sessao=sessao, validade_cache=3600)
+    cliente.get_json("https://x/api")
+    _envelhecer(tmp_path, 2 * 3600)
+    assert cliente.get_json("https://x/api") == {"dados": ["v1"]}
+    assert "cópia antiga" in caplog.text
+
+
+def test_validade_negativa_e_rejeitada(tmp_path):
+    with pytest.raises(ValueError):
+        ClienteHTTP(pasta_cache=tmp_path, validade_cache=-1)
+
+
+def test_cli_validade_cache_em_horas():
+    from painel_legislativo.__main__ import _horas_nao_negativas
+
+    assert _horas_nao_negativas("24") == 24.0
+    for invalido in ("-1", "abc"):
+        with pytest.raises(argparse.ArgumentTypeError):
+            _horas_nao_negativas(invalido)
 
 
 def test_configura_retries_e_cabecalhos(tmp_path):
