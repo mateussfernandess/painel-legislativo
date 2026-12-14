@@ -47,14 +47,29 @@ def _processar(pacote: dict) -> dict:
 
 
 def cmd_processar(args) -> None:
-    _processar(json.loads(Path(args.bruto).read_text(encoding="utf-8")))
+    bruto = Path(args.bruto)
+    if not bruto.exists():
+        raise SystemExit(f"erro: pacote bruto {bruto} não encontrado. Rode antes `python -m painel_legislativo coletar`.")
+    _processar(json.loads(bruto.read_text(encoding="utf-8")))
+
+
+def _data_iso(texto: str) -> date:
+    try:
+        return date.fromisoformat(texto)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"data inválida: {texto!r} (use AAAA-MM-DD)") from None
 
 
 def _data_ref(args) -> date:
-    return date.fromisoformat(args.data_ref) if args.data_ref else date.today()
+    return args.data_ref or date.today()
 
 
 def cmd_painel(args) -> None:
+    if not DB.exists():
+        raise SystemExit(
+            f"erro: banco {DB} não encontrado. Rode antes `python -m painel_legislativo processar` "
+            "(depois de `coletar`), ou use `demo` para gerar o painel com a amostra gravada."
+        )
     tabelas = armazenamento.carregar(DB)
     ref = _data_ref(args)
     destino = painel_html.salvar_html(metricas.calcular_tudo(tabelas, ref), ref, args.saida, args.origem)
@@ -88,7 +103,7 @@ def main(argv: list[str] | None = None) -> None:
         p.add_argument("--sem-votacoes", action="store_true", help="não coleta votações")
 
     def opcoes_painel(p):
-        p.add_argument("--data-ref", help="data de referência AAAA-MM-DD (padrão: hoje)")
+        p.add_argument("--data-ref", type=_data_iso, help="data de referência AAAA-MM-DD (padrão: hoje)")
         p.add_argument("--saida", default=str(HTML), help="arquivo HTML de saída")
         p.add_argument("--origem", default="APIs de dados abertos da Câmara e do Senado")
 
