@@ -19,6 +19,9 @@ FAIXAS = [
     (366, 730, "1 a 2 anos"),
     (731, None, "mais de 2 anos"),
 ]
+# Faixas que só aparecem quando há PECs nelas.
+FAIXA_SEM_DATA = "sem data de movimentação"
+FAIXA_APOS_REF = "movimentação após a data de referência"
 
 
 def _con(tabelas: dict[str, pd.DataFrame]) -> duckdb.DuckDBPyConnection:
@@ -82,6 +85,15 @@ def faixas_tempo_parado(tabelas: dict[str, pd.DataFrame], data_ref: date) -> pd.
         if fim is not None:
             mask &= df["dias_parado"] <= fim
         linhas.append({"faixa": rotulo, "pecs": int(mask.sum())})
+    # Sem estas faixas, PECs sem data (ou com data após a referência) sumiam do gráfico,
+    # e a soma das barras ficava menor que o "Em tramitação" dos cartões.
+    extras = [
+        (FAIXA_SEM_DATA, df["dias_parado"].isna()),
+        (FAIXA_APOS_REF, df["dias_parado"] < 0),
+    ]
+    for rotulo, mask in extras:
+        if mask.any():
+            linhas.append({"faixa": rotulo, "pecs": int(mask.sum())})
     return pd.DataFrame(linhas)
 
 
