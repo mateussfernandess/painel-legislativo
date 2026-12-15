@@ -1,5 +1,7 @@
 from datetime import date
 
+import pandas as pd
+
 from painel_legislativo import armazenamento, metricas, normalizacao, painel_html
 
 from .conftest import DATA_REF
@@ -13,6 +15,23 @@ def test_tempo_parado_e_ranking_sintetico(pacote_sintetico):
     assert list(ranking["dias_parado"]) == [31, 30]
     faixas = metricas.faixas_tempo_parado(t, ref).set_index("faixa")["pecs"]
     assert faixas["até 30 dias"] == 1 and faixas["31 a 90 dias"] == 1 and faixas.sum() == 2
+
+
+def test_faixas_somam_todas_em_tramitacao(pacote_sintetico):
+    t = normalizacao.normalizar(pacote_sintetico)
+    ref = date(2024, 12, 31)
+    padrao = metricas.faixas_tempo_parado(t, ref)
+    assert metricas.FAIXA_SEM_DATA not in set(padrao["faixa"])  # só aparece quando há PECs nela
+    assert metricas.FAIXA_APOS_REF not in set(padrao["faixa"])
+
+    props = t["proposicoes"].copy()
+    ativas = props.index[props["tramitando"]]
+    props.loc[ativas[0], "data_ultima_movimentacao"] = pd.NaT
+    props.loc[ativas[1], "data_ultima_movimentacao"] = pd.Timestamp("2025-01-10")
+    t = {**t, "proposicoes": props}
+    faixas = metricas.faixas_tempo_parado(t, ref).set_index("faixa")["pecs"]
+    assert faixas[metricas.FAIXA_SEM_DATA] == 1 and faixas[metricas.FAIXA_APOS_REF] == 1
+    assert faixas.sum() == metricas.resumo(t, ref)["em_tramitacao"].sum() == len(ativas)
 
 
 def test_resumo_por_casa(pacote_sintetico):
