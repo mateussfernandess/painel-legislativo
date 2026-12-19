@@ -21,7 +21,9 @@ def salvar(tabelas: dict[str, pd.DataFrame], caminho_db: Path | str, pasta_parqu
             if pasta_parquet:
                 pasta = Path(pasta_parquet)
                 pasta.mkdir(parents=True, exist_ok=True)
-                destino = (pasta / f"{nome}.parquet").as_posix()
+                # O COPY não aceita parâmetro no destino: o caminho entra como literal SQL,
+                # então um apóstrofo na pasta (ex.: "D'Ávila") precisa virar ''.
+                destino = (pasta / f"{nome}.parquet").as_posix().replace("'", "''")
                 con.execute(f"COPY {nome} TO '{destino}' (FORMAT PARQUET)")
 
 
