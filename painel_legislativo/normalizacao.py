@@ -27,14 +27,23 @@ COLUNAS_VOTACOES = [
 ]
 
 
-def para_data(valor: str | None) -> date | None:
-    """Aceita '2025-02-06', '2025-02-06T15:42' ou '2025-02-06T15:42:00.123'."""
+def para_datahora(valor: str | None) -> datetime | None:
+    """Aceita '2025-02-06', '2025-02-06T15:42' ou '2025-02-06T15:42:00.123'.
+
+    Frações de segundo são descartadas; texto inválido vira ``None`` em vez de erro.
+    """
     if not valor:
         return None
     try:
-        return datetime.fromisoformat(str(valor)[:19]).date()
+        return datetime.fromisoformat(str(valor)[:19])
     except ValueError:
         return None
+
+
+def para_data(valor: str | None) -> date | None:
+    """Mesmos formatos de ``para_datahora``, devolvendo só a data."""
+    dh = para_datahora(valor)
+    return dh.date() if dh else None
 
 
 def _texto(valor) -> str:
@@ -76,7 +85,9 @@ def normalizar_camara(bruto: dict) -> tuple[list[dict], list[dict], list[dict]]:
                 "casa": "Câmara",
                 "id_proposicao": pid,
                 "sequencia": _int_ou_none(t.get("sequencia")),
-                "data_hora": t.get("dataHora"),
+                # Converte aqui: pd.to_datetime numa coluna de textos deduz o formato pelo
+                # primeiro valor e quebra se outro vier com segundos ou for inválido.
+                "data_hora": para_datahora(t.get("dataHora")),
                 "orgao": t.get("siglaOrgao") or "",
                 "descricao": _texto(t.get("descricaoTramitacao")),
                 "situacao": _texto(t.get("descricaoSituacao")),

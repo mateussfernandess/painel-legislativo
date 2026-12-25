@@ -44,6 +44,24 @@ def test_votacoes_senado_resultado_e_placar(pacote_sintetico):
     assert bool(v.loc["1-5", "aprovada"]) is True
 
 
+def test_tramitacoes_com_formatos_de_data_misturados(pacote_sintetico):
+    # A Câmara costuma mandar "AAAA-MM-DDTHH:MM", mas um valor com segundos, com fração
+    # ou inválido no meio não pode derrubar a normalização inteira.
+    pacote_sintetico["camara"]["tramitacoes"]["1"] += [
+        {"dataHora": "2024-12-02T08:15:30", "sequencia": 3, "siglaOrgao": "CCJC", "descricaoTramitacao": "Com segundos"},
+        {"dataHora": "2024-12-03T09:00:00.123", "sequencia": 4, "siglaOrgao": "CCJC", "descricaoTramitacao": "Com fração"},
+        {"dataHora": "lixo", "sequencia": 5, "siglaOrgao": "CCJC", "descricaoTramitacao": "Data inválida"},
+    ]
+    t = normalizacao.normalizar(pacote_sintetico)
+    trams = t["tramitacoes"].set_index("sequencia")["data_hora"]
+    assert trams.loc[1] == pd.Timestamp("2024-01-10 10:00")
+    assert trams.loc[3] == pd.Timestamp("2024-12-02 08:15:30")
+    assert trams.loc[4] == pd.Timestamp("2024-12-03 09:00:00")
+    assert pd.isna(trams.loc[5])
+    p = t["proposicoes"].set_index(["casa", "id"])
+    assert p.loc[("Câmara", "1"), "data_ultima_movimentacao"] == pd.Timestamp("2024-12-03")
+
+
 def test_pacote_parcial_sem_senado(pacote_sintetico):
     pacote_sintetico["senado"] = None
     t = normalizacao.normalizar(pacote_sintetico)
